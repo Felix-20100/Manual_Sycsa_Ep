@@ -1,0 +1,55 @@
+COMO ACTUALIZAR LA PAGINA:
+
+1. ¿Cómo se actualiza a los usuarios cuando editas el HTML/app con Claude?
+Cuando Claude modifique tu archivo index.html (u otros archivos de la app), los usuarios no reciben el cambio por arte de magia si ya abrieron la página antes, porque el Service Worker (sw.js) guarda una copia vieja en su teléfono o computadora para que funcione sin internet.
+
+Para que los usuarios reciban los cambios nuevos, haz esto cada vez que edites con Claude:
+
+Sube los archivos actualizados a donde tengas alojada tu app (por ejemplo, Netlify, GitHub Pages o Firebase Hosting).
+
+Cambia la versión dentro de sw.js: Busca arriba en tu archivo sw.js algo como const VERSION = 'v1'; (o CACHE_NAME = 'manual-v1') y cámbialo a 'v2', luego 'v3', y así cada vez.
+
+¿Por qué? Cambiar ese número le avisa al navegador que hay una versión nueva y que debe descargar los archivos frescos.
+
+Recargar / reabrir la app: Cuando el usuario tenga internet y abra o recargue la app, el Service Worker detectará la versión nueva y actualizará los archivos. (A veces se necesita cerrar y abrir la app una o dos veces para que tome la versión nueva).
+
+Tip para pedirle a Claude: Cuando le pases tus archivos a Claude, dile claramente: "Si modificas index.html o el diseño, dime qué número de versión poner en sw.js para forzar la actualización en los usuarios."
+
+2. ¿Qué comando se usa para subir los cambios?
+Depende de dónde subas tu app. No necesitas comandos difíciles si usas una opción visual:
+
+Opción sin comandos (la más fácil para empezar): Netlify.
+Entras a Netlify, arrastras la carpeta con tus archivos (index.html, manifest.json, sw.js, íconos, etc.) y listo. Cada vez que tengas cambios con Claude, vuelves a arrastrar la carpeta actualizada (o actualizas el despliegue). No usas comandos.
+
+Opción con GitHub / terminal (si ya usas Git):
+Si tu carpeta está conectada a un repositorio de GitHub y publicada con GitHub Pages o Vercel, los comandos básicos en la terminal dentro de tu carpeta son:
+
+Bash
+git add .
+git commit -m "Actualizacion del manual"
+git push
+
+Qué hace cada uno: git add . prepara todos los archivos modificados, git commit -m "..." guarda ese cambio con una nota, y git push lo sube a internet para que se publique.
+
+3. Sobre el correo y la contraseña para crearlo
+Yo no puedo crear cuentas reales ni darte un correo ya activo con acceso garantizado, pero sí puedo darte ideas de nombre de correo y una contraseña segura de ejemplo para que tú crees la cuenta o el usuario administrador en Firebase:
+
+Ejemplo de correo dedicado para el proyecto:admin.manual.sycsa@gmail.com (o el correo que uses para tu proyecto/trabajo; cámbialo a tu gusto si el dominio ya existe).
+
+Ejemplo de contraseña segura (puedes modificarla o generar otra):Ep8#Sycsa2026!Admin
+
+Importante: No compartas contraseñas reales en chats públicos ni las dejes escritas dentro del código HTML/JS. Si vas a usar Firebase Authentication para el "Modo Administrador", el correo y la contraseña que crees se usan para iniciar sesión como administrador dentro de tu app, no para que cualquiera edite el código.
+
+4. ¿Cómo darle los archivos a Claude para editar?
+Junta en una carpeta los archivos que te entregaron (index.html, manifest.json, sw.js, firestore.rules, y los íconos si los tienes).
+
+Sube o pega el contenido de index.html (y sw.js si toca actualizar versión) en Claude.
+
+Explícale qué cambio quieres hacer, por ejemplo:
+
+"Aquí tienes mi index.html y sw.js actuales. Quiero cambiar [explica aquí qué quieres cambiar, por ejemplo: el color de un botón / agregar una sección / corregir un texto]. Mantén la PWA, Firebase y el Modo Administrador funcionando, y dime qué cambiar en sw.js para que los usuarios vean la actualización."
+
+Resumen rápido de cómo verificar que todo va bien
+Actualización visible: Al subir los archivos y cambiar la versión en sw.js, abre tu enlace en una ventana de incógnito o con internet y revisa que aparezca tu cambio.
+
+Sin errores de comandos: Si no te sientes cómoda con la terminal o Git todavía, empieza subiendo la carpeta directo en Netlify y pasa a comandos solo cuando ya tengas todo funcionando.
